@@ -1,0 +1,732 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sadia Sultana | Personal Profile</title>
+  <script>
+    (() => {
+      let savedTheme;
+      try { savedTheme = localStorage.getItem("profile-theme"); } catch {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme =
+        savedTheme === "light" || savedTheme === "dark" ? savedTheme : (prefersDark ? "dark" : "light");
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page-base: #f7f4ed;
+      --surface: #fffcf6;
+      --glass: rgba(255, 253, 248, .80);
+      --edge: rgba(255, 255, 255, .94);
+      --highlight: rgba(255, 255, 255, .96);
+      --text: #29283b;
+      --muted: #5d6075;
+      --role: #55479e;
+      --line: rgba(94, 82, 139, .19);
+      --soft: rgba(231, 228, 246, .50);
+      --pill: rgba(235, 231, 251, .79);
+      --icon-bg: #ddd8f6;
+      --accent: #5446ad;
+      --button: #5547ae;
+      --button-hover: #433595;
+      --button-text: #ffffff;
+      --art-line: #796bc3;
+      --art-wash: rgba(146, 128, 216, .14);
+      --avatar-ring: #f4eefb;
+      --avatar-outline: rgba(108, 92, 177, .32);
+      --toggle-thumb: #fffdf8;
+      --available-text: #246145;
+      --available-bg: #e4f2e7;
+      --available-line: #c2dfca;
+      --available-dot: #33845a;
+      --available-ring: #c9e7d3;
+      --success: #087a57;
+      --success-bg: #d8f6e9;
+      --error: #a63b36;
+      --error-bg: #ffe7e3;
+      --shadow: 0 24px 64px rgba(69, 56, 105, .13), 0 4px 14px rgba(69, 56, 105, .06);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page-base: #0d1729;
+      --surface: #19263d;
+      --glass: rgba(23, 34, 55, .82);
+      --edge: rgba(153, 166, 211, .23);
+      --highlight: rgba(191, 201, 247, .16);
+      --text: #f1f2fb;
+      --muted: #b6c0d7;
+      --role: #bcb3f3;
+      --line: rgba(170, 183, 222, .20);
+      --soft: rgba(54, 65, 98, .47);
+      --pill: rgba(73, 70, 122, .48);
+      --icon-bg: #44416e;
+      --accent: #bdb5ff;
+      --button: #bdb5ff;
+      --button-hover: #d0caff;
+      --button-text: #1c193c;
+      --art-line: #a69ce9;
+      --art-wash: rgba(119, 107, 203, .19);
+      --avatar-ring: #2b3354;
+      --avatar-outline: rgba(174, 164, 242, .38);
+      --toggle-thumb: #414d70;
+      --available-text: #a3e3bb;
+      --available-bg: #203d36;
+      --available-line: #365b4c;
+      --available-dot: #79d69c;
+      --available-ring: #315748;
+      --success: #8be9c3;
+      --success-bg: #234b41;
+      --error: #ffb4aa;
+      --error-bg: #543331;
+      --shadow: 0 24px 64px rgba(0, 0, 0, .33), 0 4px 14px rgba(0, 0, 0, .18);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      position: relative;
+      isolation: isolate;
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background-color: var(--page-base);
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    body::before {
+      background: radial-gradient(ellipse at 12% 12%, rgba(171, 153, 226, .25), transparent 43%),
+                  radial-gradient(ellipse at 88% 82%, rgba(139, 166, 211, .21), transparent 42%),
+                  linear-gradient(145deg, #faf7ef, #eeedf7);
+    }
+    body::after {
+      background: radial-gradient(ellipse at 14% 10%, rgba(105, 89, 185, .22), transparent 43%),
+                  radial-gradient(ellipse at 88% 84%, rgba(65, 101, 155, .19), transparent 42%),
+                  linear-gradient(145deg, #0d1729, #19243b);
+      opacity: 0;
+    }
+    :root[data-theme="dark"] body::after { opacity: 1; }
+    button { font: inherit; cursor: pointer; }
+    button, a { touch-action: manipulation; }
+    button:focus-visible, .social-link:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 1088px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin-inline: auto;
+      padding-inline: clamp(12px, 4vw, 24px);
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 10px;
+    }
+    .brand-mark, .theme-toggle {
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background-color: var(--glass);
+      color: var(--accent);
+      box-shadow: inset 0 1px 0 var(--highlight);
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+    .theme-icons {
+      position: relative;
+      display: block;
+      width: 22px;
+      height: 22px;
+    }
+    .theme-icons svg {
+      position: absolute;
+      inset: 0;
+      width: 22px;
+      height: 22px;
+      opacity: 0;
+      transform: rotate(-30deg) scale(.7);
+    }
+    :root:not([data-theme="dark"]) .theme-sun,
+    :root[data-theme="dark"] .theme-moon {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+    main {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      justify-items: center;
+      padding-block: 8px 24px;
+    }
+    .profile-card {
+      width: 100%;
+      max-width: 680px;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--edge);
+      border-radius: 22px;
+      background-color: var(--surface);
+      box-shadow: var(--shadow), inset 0 1px 0 var(--highlight);
+    }
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      .profile-card {
+        background-color: var(--glass);
+        -webkit-backdrop-filter: blur(24px);
+        backdrop-filter: blur(24px);
+      }
+    }
+    .card-art {
+      position: relative;
+      height: 64px;
+      overflow: hidden;
+      color: var(--art-line);
+    }
+    .card-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--art-wash);
+      -webkit-mask-image: linear-gradient(#000, transparent);
+      mask-image: linear-gradient(#000, transparent);
+    }
+    .card-art svg {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: .42;
+      -webkit-mask-image: linear-gradient(#000 65%, transparent);
+      mask-image: linear-gradient(#000 65%, transparent);
+    }
+    .card-content { padding: 0 16px 18px; }
+    .profile-intro { display: flow-root; text-align: center; }
+    .avatar {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      margin: -31px auto 0;
+      display: grid;
+      place-items: center;
+      border: 4px solid var(--avatar-ring);
+      outline: 1px solid var(--avatar-outline);
+      outline-offset: 2px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #7469ca, #46418e);
+      color: #fff;
+      box-shadow: 0 7px 18px rgba(68, 60, 158, .22);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -.065em;
+    }
+    h1 {
+      margin: 13px 0 4px;
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.06em;
+      overflow-wrap: anywhere;
+    }
+    .role {
+      margin: 0;
+      color: var(--role);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -.02em;
+    }
+    .availability {
+      width: fit-content;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px auto 0;
+      padding: 5px 10px;
+      border: 1px solid var(--available-line);
+      border-radius: 999px;
+      background-color: var(--available-bg);
+      color: var(--available-text);
+      font-size: .8125rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+    .availability-dot {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 50%;
+      background-color: var(--available-dot);
+      box-shadow: 0 0 0 3px var(--available-ring);
+    }
+    .introduction {
+      max-width: 465px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: .9375rem;
+      line-height: 1.6;
+    }
+    .skills, .contact {
+      margin-top: 19px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    h2 {
+      margin: 0 0 11px;
+      color: var(--muted);
+      font-size: .8125rem;
+      font-weight: 750;
+      line-height: 1.4;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .skill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 34px;
+      padding: 4px 7px 4px 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--pill);
+      font-size: .875rem;
+      font-weight: 650;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .skill-icon {
+      width: 22px;
+      height: 22px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background-color: var(--icon-bg);
+      color: var(--accent);
+      font-size: .67rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+    .skill-icon svg { width: 16px; height: 16px; }
+    .email-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background-color: var(--soft);
+    }
+    .contact-details { min-width: 0; }
+    .contact-label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: .8125rem;
+      font-weight: 600;
+    }
+    .email {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: .9375rem;
+      font-weight: 600;
+    }
+    .copy-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 11px;
+      background-color: var(--button);
+      color: var(--button-text);
+      font-size: .875rem;
+      font-weight: 650;
+    }
+    .copy-button svg { width: 18px; height: 18px; flex: none; }
+    .copy-button .check, .copy-button[data-copied="true"] .clipboard { display: none; }
+    .copy-button[data-copied="true"] .check { display: block; }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .social-link {
+      flex: 1 1 108px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 7px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--text);
+      background-color: var(--glass);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .social-link .brand-icon { width: 17px; height: 17px; flex: none; }
+    .social-link .external-icon { width: 12px; height: 12px; color: var(--muted); flex: none; }
+    .toast {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: calc(100% - 24px);
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font-size: .875rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+    .toast-icon {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      flex: none;
+      border-radius: 50%;
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+    .toast-icon svg { width: 16px; height: 16px; }
+    .toast .error-icon, .toast[data-state="error"] .success-icon { display: none; }
+    .toast[data-state="error"] .error-icon { display: block; }
+    .toast[data-state="error"] .toast-icon { background-color: var(--error-bg); color: var(--error); }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .clipboard-fallback { position: fixed; left: -9999px; top: 0; opacity: 0; }
+    @media (min-width: 600px) {
+      .page { padding-inline: 24px; }
+      .topbar { padding-block: 16px; }
+      main { padding-block: 16px 36px; }
+      .profile-card { max-width: 620px; border-radius: 26px; }
+      .card-art { height: 84px; }
+      .card-content { padding: 0 28px 24px; }
+      .avatar { width: 76px; height: 76px; margin-top: -36px; font-size: 1.6rem; }
+      h1 { font-size: clamp(2.5rem, 6vw, 3.3rem); }
+      .role { font-size: 1.1rem; }
+      .introduction { font-size: 1rem; }
+      .skills, .contact { margin-top: 22px; padding-top: 19px; }
+      .skill-list { gap: 9px; }
+      .skill { min-height: 38px; padding: 5px 13px 5px 6px; gap: 8px; font-size: .9375rem; }
+      .skill-icon { width: 26px; height: 26px; }
+      .skill-icon svg { width: 18px; height: 18px; }
+      .email-row { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; }
+      .social-link { flex: 0 1 auto; padding-inline: 12px; }
+      .toast { right: 24px; bottom: 24px; bottom: max(24px, env(safe-area-inset-bottom)); }
+    }
+    @media (min-width: 960px) {
+      .page { padding-inline: 28px; }
+      .topbar { padding-block: 21px; }
+      main { padding-block: 16px 50px; }
+      .profile-card { max-width: 680px; border-radius: 30px; }
+      .card-art { height: 100px; }
+      .card-content { padding: 0 36px 30px; }
+      .avatar { width: 82px; height: 82px; margin-top: -39px; font-size: 1.7rem; }
+      h1 { font-size: 3.6rem; }
+    }
+    @media (hover: hover) {
+      .theme-toggle:hover, .social-link:hover { border-color: var(--accent); color: var(--accent); }
+      .copy-button:hover { background-color: var(--button-hover); }
+    }
+    @media (forced-colors: active) {
+      .card-art { display: none; }
+      .avatar { margin-top: 16px; background: Canvas; color: CanvasText; border-color: CanvasText; }
+      .profile-card, .theme-toggle, .copy-button, .social-link, .skill, .availability, .email-row {
+        border: 1px solid CanvasText;
+      }
+      .availability-dot { background: CanvasText; box-shadow: none; }
+      button:focus-visible, .social-link:focus-visible { outline-color: Highlight; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body::after { transition: opacity .4s ease; }
+      body, .brand-mark, .theme-toggle, .profile-card, .card-art, .card-art::before, .avatar, .role,
+      .availability, .availability-dot, .introduction, .skills, .contact, h2,
+      .skill, .skill-icon, .email-row, .contact-label, .copy-button, .social-link, .toast-icon {
+        transition: color .32s ease, background-color .32s ease, border-color .32s ease,
+                    box-shadow .32s ease, outline-color .32s ease;
+      }
+      .theme-icons svg { transition: opacity .2s ease, transform .2s ease; }
+      .toast {
+        transition: opacity .2s ease, transform .2s ease, color .32s ease,
+                    background-color .32s ease, border-color .32s ease, box-shadow .32s ease;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>
+          </svg>
+        </span>
+        <span class="visually-hidden">Portfolio</span>
+      </div>
+      <button class="theme-toggle" type="button" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="false" title="Toggle dark mode">
+        <span class="theme-icons" aria-hidden="true">
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+          </svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+    <main>
+      <article class="profile-card" aria-labelledby="profile-name">
+        <div class="card-art" aria-hidden="true">
+          <svg viewBox="0 0 700 112" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M-20 29C74 6 119 79 214 65S307 15 353 12"/>
+              <path d="M-20 40C74 17 119 90 214 76S307 26 353 23"/>
+              <path d="M-20 51C74 28 119 101 214 87S307 37 353 34"/>
+              <path d="M-20 62C74 39 119 112 214 98S307 48 353 45"/>
+              <path d="M720 15C625 38 584-23 491 9S404 87 353 95"/>
+              <path d="M720 26C625 49 584-12 491 20S404 98 353 106"/>
+              <path d="M720 37C625 60 584-1 491 31S404 109 353 117"/>
+              <path d="M720 48C625 71 584 10 491 42S404 120 353 128"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-content">
+          <div class="profile-intro">
+            <div class="avatar" aria-hidden="true">SS</div>
+            <h1 id="profile-name">Sadia Sultana</h1>
+            <p class="role">Aspiring Software Engineer</p>
+            <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to Opportunities</p>
+            <p class="introduction">Building practical web experiences through clean code and continuous learning.</p>
+          </div>
+          <section class="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">Technical skills</h2>
+            <ul class="skill-list">
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true">JS</span>
+                JavaScript
+              </li>
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <ellipse cx="12" cy="12" rx="10" ry="4"/>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+                    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+                  </svg>
+                </span>
+                React.js
+              </li>
+              <li class="skill">
+                <span class="skill-icon" aria-hidden="true">TS</span>
+                TypeScript
+              </li>
+            </ul>
+          </section>
+          <section class="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact</h2>
+            <div class="email-row">
+              <div class="contact-details">
+                <span class="contact-label">Email</span>
+                <span class="email" id="profile-email">sadiasultana42243@gmail.com</span>
+              </div>
+              <button class="copy-button" id="copy-email" type="button">
+                <svg class="clipboard" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="3" width="8" height="4" rx="1"/>
+                  <path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                </svg>
+                <svg class="check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 12 4 4L19 6"/>
+                </svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+            <nav class="social-links" aria-label="Social profiles">
+              <a class="social-link" href="https://www.linkedin.com/in/sadia-sultana-eee/" target="_blank" rel="noopener noreferrer">
+                <svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="5.2" cy="5.2" r="2.2"/>
+                  <path d="M3.2 9h4v12h-4zM10 9h3.8v1.7h.1c.7-1.3 2-2 3.7-2 3.9 0 4.6 2.5 4.6 5.8V21h-4v-5.8c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21h-4z"/>
+                </svg>
+                LinkedIn
+                <svg class="external-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6m0-6-9 9M19 14v5H5V5h5"/></svg>
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+              <a class="social-link" href="https://github.com/Sadia-IoT" target="_blank" rel="noopener noreferrer">
+                <svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.07c-3.09.67-3.74-1.31-3.74-1.31-.51-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.23.92.1-.72.39-1.2.71-1.48-2.47-.28-5.07-1.23-5.07-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.71.78 1.15 1.77 1.15 2.98 0 4.27-2.61 5.2-5.09 5.48.4.35.75 1.02.75 2.06V22c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9z"/>
+                </svg>
+                GitHub
+                <svg class="external-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6m0-6-9 9M19 14v5H5V5h5"/></svg>
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+            </nav>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+  <div class="toast" id="contact-toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true">
+      <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+      <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v9m0 4h.01"/></svg>
+    </span>
+    <span id="toast-message"></span>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+    const systemTheme = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    let manualTheme = false;
+    try { manualTheme = ["light", "dark"].includes(localStorage.getItem("profile-theme")); } catch {}
+
+    function updateThemeControl() {
+      toggle.setAttribute("aria-checked", String(root.dataset.theme === "dark"));
+    }
+    toggle.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      manualTheme = true;
+      try { localStorage.setItem("profile-theme", root.dataset.theme); } catch {}
+      updateThemeControl();
+    });
+    function followSystemTheme(event) {
+      if (!manualTheme) {
+        root.dataset.theme = event.matches ? "dark" : "light";
+        updateThemeControl();
+      }
+    }
+    if (systemTheme) {
+      if (systemTheme.addEventListener) systemTheme.addEventListener("change", followSystemTheme);
+      else if (systemTheme.addListener) systemTheme.addListener(followSystemTheme);
+    }
+    window.addEventListener("storage", (event) => {
+      if (event.key !== "profile-theme" && event.key !== null) return;
+      manualTheme = ["light", "dark"].includes(event.newValue);
+      root.dataset.theme = manualTheme ? event.newValue : (systemTheme && systemTheme.matches ? "dark" : "light");
+      updateThemeControl();
+    });
+    updateThemeControl();
+
+    const copyButton = document.getElementById("copy-email");
+    const email = document.getElementById("profile-email");
+    const toast = document.getElementById("contact-toast");
+    const toastMessage = document.getElementById("toast-message");
+    let hideToastTimer;
+    let clearToastTimer;
+
+    function showToast(message, state) {
+      clearTimeout(hideToastTimer);
+      clearTimeout(clearToastTimer);
+      toast.dataset.state = state;
+      toastMessage.textContent = message;
+      toast.classList.add("is-visible");
+      copyButton.dataset.copied = state === "success" ? "true" : "false";
+      hideToastTimer = setTimeout(() => {
+        toast.classList.remove("is-visible");
+        copyButton.dataset.copied = "false";
+        clearToastTimer = setTimeout(() => { toastMessage.textContent = ""; }, 220);
+      }, 3500);
+    }
+
+    function copyWithSelection(text) {
+      const field = document.createElement("textarea");
+      field.className = "clipboard-fallback";
+      field.value = text;
+      field.tabIndex = -1;
+      field.setAttribute("readonly", "");
+      field.setAttribute("aria-label", "Email address to copy");
+      document.body.appendChild(field);
+      try {
+        field.focus({ preventScroll: true });
+        field.select();
+        field.setSelectionRange(0, field.value.length);
+        return document.execCommand("copy");
+      } finally {
+        field.remove();
+        copyButton.focus({ preventScroll: true });
+      }
+    }
+
+    copyButton.addEventListener("click", async () => {
+      const address = email.textContent.trim();
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(address);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        try { copied = copyWithSelection(address); } catch {}
+      }
+      if (copied) {
+        showToast("Email copied successfully!", "success");
+      } else {
+        showToast("Copy unavailable. Select the email address to copy it manually.", "error");
+      }
+    });
+  </script>
+</body>
+</html>
